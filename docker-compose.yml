@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: ration-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+    networks:
+      - ration-net
+
+  frontend:
+    build: ./frontend
+    container_name: ration-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - ration-net
+
+  mongo:
+    image: mongo:6
+    container_name: ration-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - ration-net
+
+volumes:
+  mongo_data:
+
+networks:
+  ration-net:
